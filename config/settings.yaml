@@ -1,0 +1,65 @@
+llm:
+  provider: "ollama"
+  model: "deepseek-coder"
+  embedding_model: "mxbai-embed-large"
+  temperature: 0.1
+  max_tokens: 4096
+  base_url: "http://localhost:11434"
+
+indexing:
+  chunk_size: 1000
+  chunk_overlap: 200
+  max_files: 500
+  exclude_patterns:
+    - "node_modules/**"
+    - ".git/**"
+    - "**/*.min.js"
+    - "**/*.min.css"
+    - "dist/**"
+    - "build/**"
+    - "target/**"
+    - "**/__pycache__/**"
+    - "**/*.pyc"
+    - "**/.next/**"
+    - "**/vendor/**"
+    - "**/*.lock"
+    - "**/*.log"
+  include_extensions:
+    - ".py"
+    - ".js"
+    - ".jsx"
+    - ".ts"
+    - ".tsx"
+    - ".java"
+    - ".go"
+    - ".rs"
+    - ".c"
+    - ".cpp"
+    - ".h"
+    - ".hpp"
+    - ".cs"
+    - ".rb"
+    - ".php"
+    - ".swift"
+    - ".kt"
+    - ".scala"
+    - ".md"
+    - ".yaml"
+    - ".yml"
+    - ".json"
+    - ".toml"
+    - ".xml"
+    - ".sql"
+    - ".sh"
+    - ".bash"
+    - ".dockerfile"
+
+output:
+  default_detail: "detailed"
+  format: "markdown"
+  save_to_file: true
+
+repo:
+  clone_depth: 1
+  max_size_mb: 500
+  cleanup_after_days: 7
